@@ -1,0 +1,79 @@
+Commit: fa21de7
+Author: SanketHajare44
+Date: 2026-12-13
+Message: docs: add MIT license
+
+Commit: b626b03
+Author: SanketHajare44
+Date: 2026-12-13
+Message: docs: add project README
+
+Commit: 36d9a2b
+Author: SanketHajare44
+Date: 2026-12-13
+Message: docs: add assignment problem statement and architecture
+
+Commit: 06ebe82
+Author: SanketHajare44
+Date: 2026-12-13
+Message: data: add sample UR5e planned trajectory
+
+Commit: fb62951
+Author: SanketHajare44
+Date: 2026-12-13
+Message: feat: add standalone UR5e trajectory execution utility
+
+Commit: 20aef95
+Author: SanketHajare44
+Date: 2026-12-13
+Message: test: add MoveIt motion planning verification
+
+Commit: 1020f48
+Author: SanketHajare44
+Date: 2026-12-13
+Message: test: add IODD parser verification script
+
+Commit: ea70917
+Author: SanketHajare44
+Date: 2026-12-13
+Message: add vision simulator tests
+
+Commit: 5fc4b9c
+Author: SanketHajare44
+Date: 2026-12-13
+Message: add gripper parameter manager tests
+
+Commit: 355259d
+Author: SanketHajare44
+Date: 2026-12-13
+Message: add gripper simulator tests
+
+Commit: b5e6e3b
+Author: SanketHajare44
+Date: 2026-12-13
+Message: add IODD XML parser tests
+
+Commit: 3cc9a61
+Author: SanketHajare44
+Date: 2026-12-13
+Message: implement application source modules
+
+Commit: 2733933
+Author: SanketHajare44
+Date: 2026-12-13
+Message: add ROS 2 packages and pick-and-place launch system
+
+Commit: ab66775
+Author: SanketHajare44
+Date: 2026-12-13
+Message: build: add Docker configuration for ROS 2 application
+
+Commit: e487b91
+Author: SanketHajare44
+Date: 2026-12-13
+Message: add TwoGrip TG-200 IODD configuration
+
+Commit: 448807e
+Author: SanketHajare44
+Date: 2026-12-13
+Message: add gitignore for Python and ROS 2 artifacts
