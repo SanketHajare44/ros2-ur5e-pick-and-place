@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="title desc">
+<title id="title">UR5e Pick-and-Place Application Architecture</title>
+<desc id="desc">Architecture showing simulated vision and TF2 pose transformation feeding a pick-and-place orchestrator, robot motion through MoveIt and ros2_control into Gazebo, and MQTT communication with an IODD-based simulated gripper.</desc>
+<defs>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#344054"/></marker>
+  <marker id="blueArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#2878b5"/></marker>
+  <marker id="purpleArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#7954a1"/></marker>
+  <marker id="greenArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#3c8157"/></marker>
+  <marker id="orangeArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#a87822"/></marker>
+  <style>
+    .title{font:700 32px Arial,sans-serif;fill:#182230}
+    .subtitle{font:17px Arial,sans-serif;fill:#526071}
+    .zoneTitle{font:700 20px Arial,sans-serif;fill:#202b38;letter-spacing:.5px}
+    .zoneSub{font:14px Arial,sans-serif;fill:#536273}
+    .nodeTitle{font:700 18px Arial,sans-serif;fill:#202b38}
+    .nodeText{font:14px Arial,sans-serif;fill:#536273}
+    .small{font:13px Arial,sans-serif;fill:#536273}
+    .edgeLabel{font:13px Arial,sans-serif;fill:#344054}
+    .note{font:14px Arial,sans-serif;fill:#5c6675}
+    .box{fill:#fff;stroke-width:2.2}
+    .edge{fill:none;stroke:#344054;stroke-width:2.5;marker-end:url(#arrow)}
+    .visionEdge{fill:none;stroke:#2878b5;stroke-width:2.7;marker-end:url(#blueArrow)}
+    .motionEdge{fill:none;stroke:#7954a1;stroke-width:2.7;marker-end:url(#purpleArrow)}
+    .robotEdge{fill:none;stroke:#3c8157;stroke-width:2.7;marker-end:url(#greenArrow)}
+    .mqttEdge{fill:none;stroke:#a87822;stroke-width:2.7;marker-end:url(#orangeArrow)}
+    .dashed{stroke-dasharray:8 7}
+  </style>
+</defs>
+
+<rect width="1600" height="1050" fill="#ffffff"/>
+<text x="800" y="58" text-anchor="middle" class="title">UR5e PICK-AND-PLACE APPLICATION</text>
+<text x="800" y="91" text-anchor="middle" class="subtitle">ROS 2  •  MoveIt 2  •  Gazebo  •  TF2  •  MQTT  •  TwoGrip TG-200 IODD</text>
+
+<!-- Main system zones -->
+<rect x="55" y="135" width="455" height="700" rx="18" fill="#edf6ff" stroke="#3c7eae" stroke-width="2.5"/>
+<text x="282" y="174" text-anchor="middle" class="zoneTitle">1. VISION PIPELINE</text>
+<text x="282" y="198" text-anchor="middle" class="zoneSub">ROS 2 package: robotics_vision</text>
+
+<rect x="570" y="135" width="440" height="700" rx="18" fill="#f4effb" stroke="#7954a1" stroke-width="2.5"/>
+<text x="790" y="174" text-anchor="middle" class="zoneTitle">2. PICK-AND-PLACE CONTROL</text>
+<text x="790" y="198" text-anchor="middle" class="zoneSub">ROS 2 package: robotics_pick_place</text>
+
+<rect x="1070" y="135" width="475" height="700" rx="18" fill="#eef8f0" stroke="#43845b" stroke-width="2.5"/>
+<text x="1307" y="174" text-anchor="middle" class="zoneTitle">3. ROBOT MOTION SYSTEM</text>
+<text x="1307" y="198" text-anchor="middle" class="zoneSub">MoveIt 2 • ros2_control • Gazebo</text>
+
+<!-- Vision nodes -->
+<rect class="box" x="105" y="245" width="355" height="105" rx="13" stroke="#3c7eae"/>
+<text x="282" y="282" text-anchor="middle" class="nodeTitle">Vision Publisher Node</text>
+<text x="282" y="310" text-anchor="middle" class="nodeText">Publishes simulated object detections</text>
+<text x="282" y="332" text-anchor="middle" class="small">Pose + confidence + validity • camera_frame</text>
+
+<rect class="box" x="105" y="425" width="355" height="100" rx="13" stroke="#3c7eae"/>
+<text x="282" y="464" text-anchor="middle" class="nodeTitle">Camera TF Broadcaster</text>
+<text x="282" y="493" text-anchor="middle" class="nodeText">Publishes camera_frame ↔ base_link transform</text>
+
+<rect class="box" x="105" y="610" width="355" height="105" rx="13" stroke="#3c7eae"/>
+<text x="282" y="648" text-anchor="middle" class="nodeTitle">Detection Transformer</text>
+<text x="282" y="677" text-anchor="middle" class="nodeText">Subscribes to detections and uses TF2</text>
+<text x="282" y="699" text-anchor="middle" class="small">Outputs transformed poses in base_link</text>
+
+<!-- Vision independent publisher paths -->
+<path d="M282 350 V575 H282 V610" class="visionEdge"/>
+<text x="295" y="555" class="edgeLabel">Detection topic</text>
+<path d="M460 475 H485 V565 H440 V610" class="visionEdge dashed"/>
+<text x="468" y="450" class="edgeLabel">TF transform</text>
+<text x="82" y="765" class="small">Vision detections and TF are published independently.</text>
+
+<!-- Orchestration and motion adapter -->
+<rect class="box" x="620" y="265" width="340" height="135" rx="13" stroke="#7954a1"/>
+<text x="790" y="305" text-anchor="middle" class="nodeTitle">Pick-and-Place Orchestrator</text>
+<text x="790" y="335" text-anchor="middle" class="nodeText">Detection validation • workflow state machine</text>
+<text x="790" y="359" text-anchor="middle" class="nodeText">Grasp verification • retry handling</text>
+<text x="790" y="383" text-anchor="middle" class="small">Coordinates robot motion and gripper actions</text>
+
+<rect class="box" x="620" y="490" width="340" height="105" rx="13" stroke="#7954a1"/>
+<text x="790" y="530" text-anchor="middle" class="nodeTitle">UR5e Motion Adapter</text>
+<text x="790" y="560" text-anchor="middle" class="nodeText">Motion interface / trajectory requests</text>
+
+<rect class="box" x="620" y="680" width="340" height="95" rx="13" stroke="#b1842c"/>
+<text x="790" y="718" text-anchor="middle" class="nodeTitle">MQTT Client</text>
+<text x="790" y="747" text-anchor="middle" class="nodeText">Publishes commands • receives gripper feedback</text>
+
+<!-- Vision to orchestrator -->
+<path d="M460 665 H535 V332 H620" class="visionEdge"/>
+<text x="470" y="645" class="edgeLabel">Detections in base_link</text>
+
+<!-- Orchestrator to motion -->
+<path d="M790 400 V490" class="motionEdge"/>
+<text x="805" y="450" class="edgeLabel">Motion goals</text>
+
+<!-- Robot motion stack -->
+<rect class="box" x="1120" y="245" width="375" height="105" rx="13" stroke="#43845b"/>
+<text x="1307" y="284" text-anchor="middle" class="nodeTitle">MoveIt 2</text>
+<text x="1307" y="314" text-anchor="middle" class="nodeText">Plans collision-aware robot trajectories</text>
+
+<rect class="box" x="1120" y="430" width="375" height="105" rx="13" stroke="#43845b"/>
+<text x="1307" y="469" text-anchor="middle" class="nodeTitle">ros2_control</text>
+<text x="1307" y="499" text-anchor="middle" class="nodeText">Joint trajectory controller</text>
+
+<rect class="box" x="1120" y="615" width="375" height="105" rx="13" stroke="#43845b"/>
+<text x="1307" y="654" text-anchor="middle" class="nodeTitle">UR5e in Gazebo</text>
+<text x="1307" y="684" text-anchor="middle" class="nodeText">Simulated robot and joint motion</text>
+
+<!-- Adapter <-> MoveIt -->
+<path d="M960 535 H1040 V298 H1120" class="motionEdge"/>
+<text x="978" y="520" class="edgeLabel">Planning request</text>
+<path d="M1120 330 H1060 V565 H960" class="motionEdge dashed"/>
+<text x="1058" y="590" text-anchor="middle" class="edgeLabel">Plan / execution result</text>
+
+<!-- MoveIt -> controller -> Gazebo -->
+<path d="M1307 350 V430" class="robotEdge"/>
+<text x="1320" y="394" class="edgeLabel">Trajectory commands</text>
+<path d="M1307 535 V615" class="robotEdge"/>
+<text x="1320" y="580" class="edgeLabel">Joint commands</text>
+
+<!-- Gripper subsystem -->
+<rect x="55" y="865" width="1490" height="145" rx="18" fill="#fff9ec" stroke="#b1842c" stroke-width="2.5"/>
+<text x="800" y="900" text-anchor="middle" class="zoneTitle">4. MQTT GRIPPER COMMUNICATION (SIMULATED)</text>
+
+<rect class="box" x="110" y="925" width="300" height="65" rx="11" stroke="#b1842c"/>
+<text x="260" y="951" text-anchor="middle" class="nodeTitle">MQTT Client</text>
+<text x="260" y="975" text-anchor="middle" class="small">Inside pick-and-place application</text>
+
+<rect class="box" x="510" y="925" width="260" height="65" rx="11" stroke="#b1842c"/>
+<text x="640" y="951" text-anchor="middle" class="nodeTitle">Mosquitto Broker</text>
+<text x="640" y="975" text-anchor="middle" class="small">Routes MQTT messages</text>
+
+<rect class="box" x="870" y="925" width="300" height="65" rx="11" stroke="#b1842c"/>
+<text x="1020" y="951" text-anchor="middle" class="nodeTitle">IODD Gripper Node</text>
+<text x="1020" y="975" text-anchor="middle" class="small">Parses IODD • handles topics and parameters</text>
+
+<rect class="box" x="1260" y="925" width="230" height="65" rx="11" stroke="#b1842c"/>
+<text x="1375" y="951" text-anchor="middle" class="nodeTitle">Gripper Simulator</text>
+<text x="1375" y="975" text-anchor="middle" class="small">Simulated TG-200 behavior</text>
+
+<!-- MQTT path and feedback -->
+<path d="M410 955 H510" class="mqttEdge"/>
+<path d="M770 955 H870" class="mqttEdge"/>
+<path d="M1170 955 H1260" class="mqttEdge"/>
+<path d="M1260 980 H1170" class="mqttEdge dashed"/>
+<path d="M870 980 H770" class="mqttEdge dashed"/>
+<path d="M510 980 H410" class="mqttEdge dashed"/>
+<text x="460" y="940" text-anchor="middle" class="small">Commands</text>
+<text x="820" y="940" text-anchor="middle" class="small">MQTT</text>
+<text x="1215" y="940" text-anchor="middle" class="small">Control</text>
+<text x="460" y="1000" text-anchor="middle" class="small">Status / feedback</text>
+
+<!-- IODD configuration note -->
+<rect x="880" y="205" width="280" height="0" fill="none"/>
+<text x="800" y="1035" text-anchor="middle" class="note">IODD XML configuration supplies device process-data and parameter definitions. The TG-200 simulator is independent of the Gazebo robot model.</text>
+</svg>
