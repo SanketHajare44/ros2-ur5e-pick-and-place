@@ -452,44 +452,49 @@ Grasp failed. Preparing to retry.
 Gripper reopened. Retrying grasp.
 ```
 
-## Repository Structure
+## Project Structure
 
 ```text
 robotics-pick-place/
 │
 ├── config/
-│   └── TwoGrip-TG200-IODD1.1.xml
+│   └── TwoGrip-TG200-IODD1.1.xml    # Gripper device description (IODD)
 │
 ├── docker/
-│   ├── Dockerfile
-│   └── docker-compose.yml
+│   ├── Dockerfile                   # Container image configuration
+│   └── docker-compose.yml           # Multi-service container setup
+│
+├── docs/
+│   ├── architecture.svg             # System architecture diagram
+│   └── Robotics Application Developer.md  # Original assignment document
 │
 ├── ros2_ws/
 │   └── src/
-│       ├── robotics_interfaces/
-│       ├── robotics_vision/
-│       └── robotics_pick_place/
+│       ├── robotics_interfaces/     # Custom ROS 2 message definitions
+│       ├── robotics_pick_place/     # Pick-and-place orchestration and launch
+│       └── robotics_vision/         # ROS 2 vision and TF2 nodes
 │
 ├── src/
 │   └── robotics_application/
-│       ├── gripper/
-│       ├── iodd/
-│       ├── mqtt/
-│       ├── pick_place/
-│       └── vision/
+│       ├── gripper/                 # IODD gripper node and simulator
+│       ├── iodd/                    # IODD XML parser
+│       ├── mqtt/                    # MQTT communication client
+│       ├── pick_place/              # Motion interface and workflow logic
+│       └── vision/                  # Vision publisher and simulator
 │
-├── tests/
+├── tests/                           # Unit tests for core components
 │   ├── test_gripper_simulator.py
 │   ├── test_iodd_parser.py
 │   ├── test_parameter_manager.py
 │   └── test_vision_simulator.py
 │
-├── execute_trajectory.py
-├── planned_trajectory.json
-├── test.py
-├── test_moveit_planning.py
-├── .gitignore
-└── README.md
+├── execute_trajectory.py            # Standalone UR5e trajectory execution
+├── planned_trajectory.json          # Sample planned robot trajectory
+├── test.py                          # IODD parser verification script
+├── test_moveit_planning.py          # MoveIt planning verification
+├── git-history.txt                  # Git commit history
+├── LICENSE                          # MIT License
+└── README.md                        # Project documentation
 ```
 
 ## Additional Utilities
